@@ -1,0 +1,45 @@
+﻿<Window x:Class="lab4.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Line Tools v2.0" Height="450" Width="500"
+        WindowStartupLocation="CenterScreen" Background="#1E1E1E">
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Анализатор Отрезков" Foreground="#569CD6" FontSize="22" 
+                   FontWeight="SemiBold" HorizontalAlignment="Left" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1">
+            <Border Background="#2D2D2D" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                <UniformGrid Columns="2">
+                    <StackPanel Margin="5">
+                        <Label Content="Отрезок №1" Foreground="#DCDCDC" FontWeight="Bold"/>
+                        <TextBox x:Name="InputA_X" Margin="0,5" Tag="Начало" ToolTip="Координата X"/>
+                        <TextBox x:Name="InputA_Y" Margin="0,5" Tag="Конец" ToolTip="Координата Y"/>
+                    </StackPanel>
+                    <StackPanel Margin="5">
+                        <Label Content="Отрезок №2" Foreground="#DCDCDC" FontWeight="Bold"/>
+                        <TextBox x:Name="InputB_X" Margin="0,5" />
+                        <TextBox x:Name="InputB_Y" Margin="0,5" />
+                    </StackPanel>
+                </UniformGrid>
+            </Border>
+
+            <WrapPanel HorizontalAlignment="Center">
+                <Button Content="Пересечение" Click="BtnIntersect" Margin="5" Width="130" Background="#3E3E42" Foreground="White"/>
+                <Button Content="Инверсия" Click="BtnInvert" Margin="5" Width="130" Background="#3E3E42" Foreground="White"/>
+                <Button Content="Сравнить" Click="BtnCompare" Margin="5" Width="130" Background="#3E3E42" Foreground="White"/>
+                <Button Content="Смещение (+5)" Click="BtnShift" Margin="5" Width="130" Background="#3E3E42" Foreground="White"/>
+            </WrapPanel>
+        </StackPanel>
+
+        <Border Grid.Row="2" Background="#252526" BorderBrush="#3F3F46" BorderThickness="1" Padding="10" MinHeight="60">
+            <TextBlock x:Name="TxtStatus" Text="Готов к работе..." Foreground="#98C379" 
+                       VerticalAlignment="Center" TextWrapping="Wrap" FontSize="13"/>
+        </Border>
+    </Grid>
+</Window>
